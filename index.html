@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10051c">
+  <meta name="description" content="Vive una noche inolvidable en Coco Bongo: espectáculos, música, luces y diversión.">
+  <title>Coco Bongo | Vive la noche</title>
+  <style>
+    :root{--pink:#ff3c91;--gold:#ffd36a;--cyan:#57e8ed;--ink:#10051c;--muted:#c9b9d2}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:#fff;font-family:Arial,Helvetica,sans-serif}
+    a{color:inherit;text-decoration:none}button,input,select{font:inherit}
+    .nav{position:absolute;z-index:5;top:0;left:0;width:100%;display:flex;align-items:center;justify-content:space-between;padding:24px 7%;background:linear-gradient(#09020dcc,transparent)}
+    .brand{font-weight:1000;letter-spacing:2px;font-size:1.35rem;color:#fff;text-shadow:0 0 18px var(--pink)}.brand span{color:var(--pink)}
+    .navlinks{display:flex;gap:28px;font-size:.9rem;font-weight:700}.navlinks a:hover{color:var(--gold)}
+    .menu{display:none;background:none;border:1px solid #ffffff66;color:white;border-radius:8px;padding:8px 12px}
+    .hero{min-height:740px;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(90deg,#10051cf5 0%,#10051cbb 45%,#10051c33 100%),url('assets/coco-bongo-gta-style.png') center/cover}
+    .hero:after{content:"";position:absolute;inset:auto 0 0;height:160px;background:linear-gradient(transparent,var(--ink))}
+    .hero-content{position:relative;z-index:1;max-width:720px;padding:150px 7% 110px}
+    .eyebrow{color:var(--cyan);font-weight:800;letter-spacing:4px;text-transform:uppercase;font-size:.78rem}
+    h1{font-size:clamp(3.4rem,8vw,7.2rem);line-height:.88;margin:20px 0;text-transform:uppercase;font-weight:1000;letter-spacing:-4px}
+    h1 span{color:var(--pink);text-shadow:0 0 32px #ff3c9177}
+    .hero p{max-width:520px;color:#e7dbea;font-size:1.12rem;line-height:1.7}
+    .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:15px 25px;font-weight:900;cursor:pointer;transition:.2s}
+    .btn-primary{background:linear-gradient(100deg,var(--pink),#a52cff);color:white;box-shadow:0 8px 30px #ff3c9150}.btn-outline{border:1px solid #ffffff80;background:#ffffff0d}
+    .btn:hover{transform:translateY(-3px);filter:brightness(1.12)}
+    section{padding:90px 7%}.section-tag{color:var(--pink);font-weight:900;letter-spacing:3px;text-transform:uppercase;font-size:.75rem}
+    h2{font-size:clamp(2.2rem,5vw,4rem);margin:12px 0 18px;text-transform:uppercase;letter-spacing:-1.5px}
+    .intro{color:var(--muted);max-width:650px;line-height:1.7}
+    .experiences{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:42px}
+    .experience{min-height:270px;padding:28px;border:1px solid #ffffff1c;border-radius:22px;background:linear-gradient(145deg,#29113b,#160a23);position:relative;overflow:hidden}
+    .experience:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-45px;bottom:-55px;background:#ff3c9122;filter:blur(2px)}
+    .emoji{font-size:2.4rem}.experience h3{font-size:1.35rem;margin:22px 0 10px}.experience p{color:var(--muted);line-height:1.6;margin:0}
+    .banner{background:linear-gradient(100deg,#2b0b3cdd,#16051bdd),url('assets/coco-bongo-gta-style.png') center 45%/cover;border-block:1px solid #ffffff20;text-align:center}
+    .banner p{max-width:650px;margin:0 auto 25px;color:#e7dbea;line-height:1.7}
+    .booking{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:start}
+    .booking-copy{position:sticky;top:30px}.booking-copy p{color:var(--muted);line-height:1.7}
+    .form-card{padding:34px;border-radius:24px;background:#fff;color:#24132e;box-shadow:0 20px 70px #0006}
+    .form-card h3{font-size:1.7rem;margin:0 0 8px}.form-card .sub{color:#76677e;margin:0 0 24px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}
+    label{font-size:.83rem;font-weight:800;color:#4b3855}input,select{width:100%;padding:13px 14px;border:1px solid #dfd5e4;border-radius:10px;background:#fcfaff;color:#24132e;outline:none}
+    input:focus,select:focus{border-color:#c02b91;box-shadow:0 0 0 3px #ff3c9120}
+    .form-card .btn{width:100%;margin-top:20px}.fine{font-size:.75rem;color:#897c90;line-height:1.5;margin-top:13px}
+    .notice{display:none;padding:14px;border-radius:10px;background:#e9fff4;color:#12613d;font-weight:700;margin-top:15px;line-height:1.5}
+    .gallery{display:grid;grid-template-columns:1.2fr .8fr .8fr;grid-template-rows:190px 190px;gap:14px;margin-top:35px}
+    .gallery div{border-radius:18px;background:linear-gradient(135deg,#ff3c9166,#6126a866),url('assets/coco-bongo-gta-style.png') center/cover;display:flex;align-items:end;padding:18px;font-weight:900;text-shadow:0 2px 8px #000}
+    .gallery div:first-child{grid-row:span 2;background-position:35% center}.gallery div:nth-child(2){background-position:75% center}.gallery div:nth-child(3){background-position:right center}.gallery div:nth-child(4){background-position:center bottom}
+    footer{padding:35px 7%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid #ffffff1a;color:#bbaec4;font-size:.85rem}
+    .social{color:var(--gold)}.smallprint{width:100%;color:#887b91;font-size:.75rem;line-height:1.5}
+    @media(max-width:800px){.navlinks{display:none;position:absolute;top:70px;left:7%;right:7%;padding:20px;background:#1a0b26;border-radius:14px;flex-direction:column}.navlinks.open{display:flex}.menu{display:block}.hero{min-height:680px;background-position:58% center}.experiences{grid-template-columns:1fr}.booking{grid-template-columns:1fr}.booking-copy{position:static}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:180px 180px 180px}.gallery div:first-child{grid-row:auto;grid-column:span 2}.form-grid{grid-template-columns:1fr}}
+    @media(max-width:460px){section{padding:68px 6%}.hero-content{padding-inline:6%}h1{letter-spacing:-2px}.gallery{grid-template-rows:150px 150px 150px}.form-card{padding:24px}}
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#inicio">COCO <span>BONGO</span></a>
+    <nav class="navlinks" id="navlinks">
+      <a href="#experiencias">Experiencias</a><a href="#galeria">Galería</a><a href="#registro">Registro</a>
+    </nav>
+    <button class="menu" id="menuBtn" aria-label="Abrir menú">☰</button>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+        <div class="eyebrow">La noche se vive aquí</div>
+        <h1>Una noche<br>fuera de <span>serie</span></h1>
+        <p>Luces, música, espectáculos y momentos que se convierten en recuerdos. Prepárate para descubrir una experiencia llena de energía.</p>
+        <div class="actions"><a class="btn btn-primary" href="#registro">QUIERO REGISTRARME ✦</a><a class="btn btn-outline" href="#experiencias">DESCUBRIR MÁS</a></div>
+      </div>
+    </section>
+
+    <section id="experiencias">
+      <div class="section-tag">Mucho más que una salida</div>
+      <h2>La diversión <span style="color:var(--pink)">no se detiene</span></h2>
+      <p class="intro">Cada momento está pensado para sorprenderte. Ven con tus amigos, disfruta el ambiente y déjate llevar por el espectáculo.</p>
+      <div class="experiences">
+        <article class="experience"><div class="emoji">🎭</div><h3>Shows sorprendentes</h3><p>Presentaciones llenas de color, talento y momentos inesperados que mantienen la emoción toda la noche.</p></article>
+        <article class="experience"><div class="emoji">🎶</div><h3>Música y ambiente</h3><p>Ritmos para disfrutar, bailar y compartir una noche diferente en un ambiente vibrante.</p></article>
+        <article class="experience"><div class="emoji">✨</div><h3>Momentos únicos</h3><p>Una experiencia para celebrar ocasiones especiales y crear recuerdos con las personas que más quieres.</p></article>
+      </div>
+    </section>
+
+    <section class="banner">
+      <div class="section-tag">Tu próxima gran historia</div>
+      <h2>¿Listo para vivirlo?</h2>
+      <p>Registra tus datos en el formulario y deja preparada tu solicitud de interés. Consulta siempre las condiciones, horarios y disponibilidad oficiales del establecimiento.</p>
+      <a class="btn btn-primary" href="#registro">IR AL REGISTRO</a>
+    </section>
+
+    <section id="galeria">
+      <div class="section-tag">Una probadita del ambiente</div>
+      <h2>Luces, color y <span style="color:var(--cyan)">emoción</span></h2>
+      <p class="intro">Una noche que se siente desde el primer instante.</p>
+      <div class="gallery">
+        <div>Una fachada inolvidable</div><div>Luces que sorprenden</div><div>Un ambiente vibrante</div><div>La noche cobra vida</div>
+      </div>
+    </section>
+
+    <section id="registro">
+      <div class="booking">
+        <div class="booking-copy">
+          <div class="section-tag">Da el primer paso</div>
+          <h2>Regístrate<br><span style="color:var(--pink)">aquí</span></h2>
+          <p>Completa el formulario para dejar tus datos de contacto y tu interés en visitar Coco Bongo.</p>
+          <p><strong style="color:var(--gold)">Importante:</strong> este sitio es una demostración independiente. El formulario muestra una confirmación en tu navegador, pero no envía ni almacena datos y no constituye una reserva oficial.</p>
+        </div>
+        <div class="form-card">
+          <h3>Registro de visitantes</h3>
+          <p class="sub">Cuéntanos un poquito sobre tu visita.</p>
+          <form id="registerForm">
+            <div class="form-grid">
+              <div class="field"><label for="name">Nombre completo</label><input id="name" name="name" type="text" placeholder="Tu nombre" required minlength="2"></div>
+              <div class="field"><label for="email">Correo electrónico</label><input id="email" name="email" type="email" placeholder="nombre@correo.com" required></div>
+              <div class="field"><label for="date">Fecha de interés</label><input id="date" name="date" type="date" required></div>
+              <div class="field"><label for="people">Personas</label><select id="people" name="people" required><option value="">Selecciona</option><option>1 persona</option><option>2 personas</option><option>3 personas</option><option>4 personas</option><option>5 o más personas</option></select></div>
+              <div class="field full"><label for="occasion">¿Qué te gustaría celebrar?</label><select id="occasion" name="occasion"><option>Una noche de diversión</option><option>Cumpleaños</option><option>Viaje con amigos</option><option>Ocasión especial</option><option>Otra ocasión</option></select></div>
+            </div>
+            <button class="btn btn-primary" type="submit">ENVIAR REGISTRO ✦</button>
+            <p class="fine">Al enviar, aceptas que este formulario es solo una demostración y que no confirma entradas ni reservas.</p>
+            <div class="notice" id="notice" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#inicio">COCO <span>BONGO</span></a>
+    <div>Una experiencia para recordar ✦</div>
+    <div class="social">VIVE · DISFRUTA · COMPARTE</div>
+    <div class="smallprint">Sitio web demostrativo, no oficial y sin afiliación con Coco Bongo. No se realizan ventas, pagos ni reservas desde esta página. Verifica la información directamente con el establecimiento.</div>
+  </footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navlinks = document.getElementById('navlinks');
+    menuBtn.addEventListener('click', () => navlinks.classList.toggle('open'));
+    navlinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navlinks.classList.remove('open')));
+
+    const dateInput = document.getElementById('date');
+    const today = new Date();
+    dateInput.min = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().split('T')[0];
+
+    document.getElementById('registerForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      if (!this.reportValidity()) return;
+      const name = document.getElementById('name').value.trim().split(' ')[0];
+      const date = document.getElementById('date').value;
+      const people = document.getElementById('people').value;
+      const notice = document.getElementById('notice');
+      notice.textContent = `¡Gracias, ${name}! Tu registro de demostración quedó completado para el ${date}, ${people}. Esto no es una reserva oficial.`;
+      notice.style.display = 'block';
+      this.reset();
+      dateInput.min = new Date().toISOString().split('T')[0];
+    });
+  </script>
+</body>
+</html>
